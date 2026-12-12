@@ -1,2 +1,2 @@
 # EduTrack
-a Pyhton-based study task management system
+a Python-based study task management system
