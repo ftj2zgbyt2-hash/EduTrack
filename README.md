@@ -1,2 +1,42 @@
-# EduTrack
-a Python-based study task management system
+# EduTrack – Study Task Manager
+
+## 1. Project Overview
+EduTrack is a Python-based console application designed to help students organize and manage their study tasks. Users can add tasks, view their task list, mark tasks as completed, delete tasks, and track their study progress.
+
+## 2. Main Features
+- Add Study Task
+- View My Tasks
+- Mark as Completed
+- Delete Task
+- Study Progress Report
+- Save and load tasks using CSV files
+
+## 3. Technologies Used
+- Python
+- CSV File Handling
+- Visual Studio Code
+
+## 4. Data Storage
+The program stores study task information in a CSV file named `study_tasks.csv`.
+
+The file contains the following columns:
+- subject
+- task
+- deadline
+- completed
+
+## 5. How to Run
+1. Open the project folder in Visual Studio Code.
+2. Open the terminal.
+3. Run:
+
+```bash
+python3 edutrack.py
+```
+
+4. Select an option from the menu to use the program.
+
+## 6. Project Structure
+- `edutrack.py` – Main Python application
+- `study_tasks.csv` – Task data storage
+- `README.md` – Project documentation
