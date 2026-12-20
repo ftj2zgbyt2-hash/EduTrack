@@ -37,9 +37,25 @@ python3 edutrack.py
 4. Select an option from the menu to use the program.
 
 ## 6. Project Structure
-- `edutrack.py` – Main Python application
-- `study_tasks.csv` – Task data storage
-- `README.md` – Project documentation
+
+```text
+EduTrack/
+│
+├── docs/
+│   ├── EduTrack_report_completed.tex
+│   ├── EduTrack_report.pdf
+│   ├── Dulguun_name_spec.xlsx
+│   └── Dulguun_user-scenario2.md.docx
+│
+├── slides/
+│   └── EduTrack_Presentation.pptx
+│
+├── src/
+│   ├── edutrack.py
+│   └── requirements.txt
+│
+├── .gitignore
+└── README.md
 - 
 ## 7. Demo Video
 
