@@ -1,0 +1,290 @@
+% !TEX program = xelatex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifXeTeX\else
+  \errmessage{Compile this file with XeLaTeX}
+  \csname @@end\endcsname
+\fi
+\usepackage{fontspec}
+\usepackage{kotex}
+\usepackage[margin=22mm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fvextra}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\fvset{frame=single,framesep=2mm,fontsize=\small,breaklines=true}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.18}
+
+\title{\textbf{EduTrack}\\[6pt]\large Python-Based Study Planner}
+\author{Dulguun}
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\clearpage
+
+% ============================================================
+\section{Overview}
+
+\subsection{Topic and Purpose}
+EduTrack is a Python-based console application designed to help students organize their study tasks and manage assignment deadlines. A student can add a task by entering a subject, task description, and deadline. The program also allows the student to view saved tasks, mark tasks as completed, delete tasks, and check study progress. Task information is stored locally in a CSV file named \texttt{study\_tasks.csv}, so the records remain available when the program is run again.
+
+\subsection{Main Features}
+\begin{itemize}[leftmargin=18pt]
+  \item \textbf{Add study task:} Enter a subject, task description, and deadline; validate the input and save the task.
+  \item \textbf{View study tasks:} Display saved tasks with their deadlines and completion status.
+  \item \textbf{Complete study task:} Select a task and mark it as completed.
+  \item \textbf{Delete study task:} Select and remove a task from the task list.
+  \item \textbf{Track study progress:} Display total, completed, and remaining tasks, as well as the completion percentage.
+\end{itemize}
+
+\subsection{Runtime Environment}
+\begin{center}
+\begin{tabularx}{\linewidth}{l X}
+\toprule
+\textbf{Item} & \textbf{Details} \\
+\midrule
+Database & Not used; task data is stored in a local CSV file. \\
+Programming language & Python 3.15.2 \\
+Frameworks and libraries & Python standard library: \texttt{csv} and \texttt{datetime.date}. \\
+Execution environment & Local computer; run from a terminal. \\
+Data file & \texttt{study\_tasks.csv} (CSV text file). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section{Requirements and User Scenarios}
+
+\subsection{Requirements}
+The following five functional requirements are taken from the Requirement sheet of the project specification workbook.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l X l}
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Related feature} \\
+\midrule
+REQ-01 & The program shall allow users to enter a subject, task description, validate the input, and save the task to a CSV file. & FEAT-01 \\
+REQ-02 & The program shall display all saved study tasks, including their subject, description, deadline, and completion status. & FEAT-02 \\
+REQ-03 & The program shall allow users to select a task and mark it as completed. & FEAT-03 \\
+REQ-04 & The program shall allow users to select and delete a task from the task list. & FEAT-04 \\
+REQ-05 & The program shall display the total number of tasks, completed tasks, remaining tasks, and completion percentage. & FEAT-05 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{User Scenarios}
+
+\paragraph{SC-01: Adding a study task (normal scenario)}
+\textbf{User:} Student.\\
+\textbf{Context:} The student wants to add a new study task and save its deadline.\\
+\textbf{Goal:} Create and save a study task in EduTrack.
+
+\textbf{Workflow}
+\begin{enumerate}[leftmargin=20pt]
+  \item The student starts the Python program.
+  \item EduTrack displays the main menu.
+  \item The student selects option 1, Add a study task.
+  \item The program asks for the subject, task description, and deadline.
+  \item The student enters the required information in the requested format.
+  \item The program validates the input, saves the task to \texttt{study\_tasks.csv}, and displays a success message.
+\end{enumerate}
+
+\textbf{Example execution}
+\begin{Verbatim}
+Choose an option (1-6): 1
+Subject / course: Korean
+Task: Prepare for final exam
+Deadline (YYYY-MM-DD): 2026-12-15
+
+Task added successfully!
+\end{Verbatim}
+\textbf{Outcome:} The new task is saved in the CSV file and can be viewed later.
+
+\paragraph{SC-02: Entering invalid information (exception scenario)}
+\textbf{User:} Student.\\
+\textbf{Context:} The student enters an invalid deadline format while adding a task.\\
+\textbf{Expected behavior:} The program handles the invalid input without crashing and informs the student.
+
+\textbf{Workflow}
+\begin{enumerate}[leftmargin=20pt]
+  \item The student selects Add a study task and enters the subject and task description.
+  \item The student enters a deadline that is not a valid ISO date.
+  \item The program displays a date-format error and returns to the main menu without saving the invalid task.
+\end{enumerate}
+
+\textbf{Example execution}
+\begin{Verbatim}
+Choose an option (1-6): 1
+Subject / course: Korean
+Task: Prepare for final exam
+Deadline (YYYY-MM-DD): invalid
+
+Please enter the date in YYYY-MM-DD format.
+\end{Verbatim}
+\textbf{Outcome:} The invalid task is not saved, and the program continues running.
+
+\subsection{System Architecture and Data Storage}
+EduTrack runs as one Python process. The \texttt{main()} function displays the menu and calls the appropriate task function based on the user's selection. The task functions read from or update the local \texttt{study\_tasks.csv} file through \texttt{load\_tasks()} and \texttt{save\_tasks()}.
+
+\begin{center}
+\fbox{\begin{minipage}{0.86\linewidth}
+\centering
+\textbf{Student}\\[3pt]
+$\downarrow$\\[3pt]
+\textbf{Main Python process / menu}\\[5pt]
+$\downarrow$\\[3pt]
+Add task \quad View tasks \quad Complete task\\
+Delete task \quad Study progress\\[5pt]
+$\downarrow$\\[3pt]
+\textbf{\texttt{study\_tasks.csv}}
+\end{minipage}}
+\end{center}
+
+The program does not use multiple processes, threads, inter-process communication, or synchronization. It is a single-user terminal application.
+
+\subsection{UML Diagrams}
+
+\paragraph{Use case diagram}
+The primary actor is the Student. The student uses the menu to add, view, complete, and delete tasks, and to view study progress.
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(135,66)
+  % Student actor
+  \put(12,48){\circle{7}}
+  \put(12,44){\line(0,-1){13}}
+  \put(4,37){\line(1,0){16}}
+  \put(12,31){\line(-1,-1){7}}
+  \put(12,31){\line(1,-1){7}}
+  \put(12,56){\makebox(0,0){\small Student}}
+  % Use case ovals and centered labels
+  \put(88,55){\oval(64,10)}
+  \put(88,55){\makebox(0,0){\small Add a study task}}
+  \put(88,43){\oval(64,10)}
+  \put(88,43){\makebox(0,0){\small View study tasks}}
+  \put(88,31){\oval(64,10)}
+  \put(88,31){\makebox(0,0){\small Mark task as completed}}
+  \put(88,19){\oval(64,10)}
+  \put(88,19){\makebox(0,0){\small Delete a study task}}
+  \put(88,7){\oval(64,10)}
+  \put(88,7){\makebox(0,0){\small View study progress}}
+  % Actor-to-use-case associations
+  \qbezier(20,39)(38,47)(56,55)
+  \qbezier(20,39)(38,41)(56,43)
+  \qbezier(20,39)(38,35)(56,31)
+  \qbezier(20,39)(38,29)(56,19)
+  \qbezier(20,39)(38,23)(56,7)
+\end{picture}
+\end{center}
+
+\paragraph{Sequence diagram: adding a task}
+The sequence below shows the normal flow. If the entered date is invalid, the program displays an error and does not write a new record to the CSV file.
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(145,65)
+  \put(18,58){\makebox(0,0){\small\textbf{Student}}}
+  \put(72,58){\makebox(0,0){\small\textbf{EduTrack menu}}}
+  \put(128,58){\makebox(0,0){\small\textbf{CSV file}}}
+  \put(18,54){\line(0,-1){49}}
+  \put(72,54){\line(0,-1){49}}
+  \put(128,54){\line(0,-1){49}}
+  \put(18,48){\vector(1,0){54}}
+  \put(45,50){\makebox(0,0)[b]{\scriptsize Select Add Task}}
+  \put(72,40){\vector(-1,0){54}}
+  \put(45,42){\makebox(0,0)[b]{\scriptsize Request task details}}
+  \put(18,32){\vector(1,0){54}}
+  \put(45,34){\makebox(0,0)[b]{\scriptsize Enter subject, task, deadline}}
+  \put(72,24){\vector(1,0){56}}
+  \put(100,26){\makebox(0,0)[b]{\scriptsize Save valid task}}
+  \put(128,16){\vector(-1,0){56}}
+  \put(100,18){\makebox(0,0)[b]{\scriptsize Save completed}}
+  \put(72,8){\vector(-1,0){54}}
+  \put(45,10){\makebox(0,0)[b]{\scriptsize Display success message}}
+\end{picture}
+\end{center}
+
+% ============================================================
+\section{Feature and Function Mapping}
+The following mapping links the five features in the Feature sheet to the implemented Python functions in \texttt{edutrack.py}. EduTrack does not use SQL queries; CSV file operations are used for data storage.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{l X l X}
+\toprule
+\textbf{Feature ID} & \textbf{Feature} & \textbf{Function ID} & \textbf{Implemented function} \\
+\midrule
+FEAT-01 & Add study task & FUNC-03 & \texttt{add\_task()} \\
+FEAT-01, FEAT-02 & Load saved task data & FUNC-01 & \texttt{load\_tasks()} \\
+FEAT-01, FEAT-03, FEAT-04 & Save task data & FUNC-02 & \texttt{save\_tasks()} \\
+FEAT-02 & View study tasks & FUNC-04 & \texttt{view\_tasks()} \\
+FEAT-03 & Complete study task & FUNC-05 & \texttt{complete\_task()} \\
+FEAT-04 & Delete study task & FUNC-06 & \texttt{delete\_task()} \\
+FEAT-05 & Track study progress & FUNC-07 & \texttt{show\_progress()} \\
+FEAT-01--FEAT-05 & Main menu and program flow & FUNC-08 & \texttt{main()} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section{Test Results}
+
+\subsection{Test Specifications and Results}
+The following results are copied from the Test sheet of the specification workbook. All three listed tests have a Pass status in the workbook.
+
+\begin{center}
+\scriptsize
+\begin{tabularx}{\linewidth}{l l X X X c}
+\toprule
+\textbf{Test ID} & \textbf{Requirement} & \textbf{Input / action} & \textbf{Expected result} & \textbf{Actual result} & \textbf{Pass} \\
+\midrule
+TEST-01 & REQ-01 & Select option 1; enter a subject, task, and valid deadline. & Task is saved successfully and a success message is displayed. & Task was saved successfully and a success message was displayed. & Pass \\
+TEST-02 & REQ-03, REQ-05 & Select option 3; enter a valid task number; then select option 5. & Task status changes to Completed and progress is updated. & Task was marked as completed; progress information was updated. & Pass \\
+TEST-03 & REQ-01 & Select option 1; enter subject and task; then enter an invalid deadline. & Program displays an error message and does not save the invalid task. & The date-format error appeared and the program returned to the main menu without saving the task. & Pass \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Results of the Demo Situations}
+
+\paragraph{Normal run and result verification}
+The normal workflow was tested by adding a study task with a subject, task description, and valid deadline. The program displayed a success message. The saved task could then be viewed from the menu. The completion and progress functions were also tested by marking a task as completed and checking the progress summary. The local CSV file is the program's persistent data store.
+
+\paragraph{Concurrent transactions}
+Not applicable. EduTrack is a single-process, single-user terminal application and does not use a database or concurrent transactions.
+
+\paragraph{Invalid input}
+The invalid-input scenario was tested by entering an invalid deadline while adding a task. EduTrack displayed the message, ``Please enter the date in YYYY-MM-DD format.'' The invalid task was not saved, and the program returned to the main menu without crashing.
+
+\paragraph{Interruption during execution and rollback}
+Database rollback is not applicable because EduTrack does not use a database or database transactions. The program writes task data to a local CSV file when an add, complete, or delete operation is saved. The project does not implement a transaction rollback mechanism.
+
+\textbf{Evidence screenshots:} Add screenshots from the actual program demonstration here before final submission. Recommended evidence: (1) successful task creation and task list, (2) completion/progress result, and (3) invalid deadline message.
+
+% ============================================================
+\section{Conclusion}
+EduTrack meets its core goal of helping a student organize study tasks using a simple Python console program. The implemented features include adding tasks, viewing saved tasks, marking tasks as completed, deleting tasks, and tracking study progress. The program uses Python functions, loops, conditional statements, exception handling, the CSV module, and date validation.
+
+The current version is designed for one user on a local computer. It does not include a graphical user interface, user accounts, cloud synchronization, reminders, or database support. Since the data is stored in a local CSV file, it is not designed for simultaneous multi-user access. Possible future improvements include task categories, sorting tasks by deadline, reminders, and a graphical interface.
+
+% ============================================================
+\appendix
+\section{Repository and Demo Video}
+\begin{itemize}
+  \item Repository: \url{https://github.com/ftj2zgbyt2-hash/EduTrack}
+  \item Demo video: \textit{Add the unlisted YouTube or Google Drive link after uploading the final demo video.}
+\end{itemize}
+
+\end{document}
