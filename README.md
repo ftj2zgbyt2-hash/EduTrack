@@ -25,18 +25,24 @@ The file contains the following columns:
 - deadline
 - completed
 
-## 5. How to Run
+## 5. Runtime Environment
+- Python 3
+- Visual Studio Code or any code editor
+- Standard Python libraries only
+- No external dependencies required
+
+## 6. How to Run
 1. Open the project folder in Visual Studio Code.
 2. Open the terminal.
 3. Run:
 
 ```bash
-python3 edutrack.py
+python3 src/edutrack.py
 ```
 
 4. Select an option from the menu to use the program.
 
-## 6. Project Structure
+## 7. Project Structure
 
 ```text
 EduTrack/
@@ -56,9 +62,18 @@ EduTrack/
 │
 ├── .gitignore
 └── README.md
-- 
-## 7. Demo Video
+```
+
+## 8. Demo Situations
+- Add a new study task.
+- View the task list.
+- Mark a task as completed.
+- Delete a task.
+- Check study progress.
+- Enter an invalid deadline to test input validation.
+
+## 9. Demo Video
 
 Watch the EduTrack demonstration video here:
 
-[EduTrack Demo Video][(https://youtu.be/tLrZuF1RXeI)
+[EduTrack Demo Video](https://youtu.be/tLrZuF1RXeI)
