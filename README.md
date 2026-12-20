@@ -37,7 +37,7 @@ The file contains the following columns:
 3. Run:
 
 ```bash
-python3 src/edutrack.py
+python3 edutrack.py
 ```
 
 4. Select an option from the menu to use the program.
