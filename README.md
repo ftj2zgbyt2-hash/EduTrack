@@ -40,3 +40,9 @@ python3 edutrack.py
 - `edutrack.py` – Main Python application
 - `study_tasks.csv` – Task data storage
 - `README.md` – Project documentation
+- 
+##7. Demo Video
+
+Watch the EduTrack demonstration video here:
+
+[EduTrack Demo Video][(https://youtu.be/tLrZuF1RXeI)
