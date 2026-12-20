@@ -41,7 +41,7 @@ python3 edutrack.py
 - `study_tasks.csv` – Task data storage
 - `README.md` – Project documentation
 - 
-##7. Demo Video
+## 7. Demo Video
 
 Watch the EduTrack demonstration video here:
 
